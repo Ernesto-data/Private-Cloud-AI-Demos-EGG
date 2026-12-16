@@ -1,0 +1,6 @@
+apiVersion: v2
+name: stt-routes
+description: Rutas propias (Service y VirtualService) para el STT Parakeet desplegado en MLIS, con gRPC y WebSocket por el ezaf-gateway
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

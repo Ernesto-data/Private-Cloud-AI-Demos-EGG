@@ -1,0 +1,84 @@
+{{- /*
+Deployment = "mantén N copias de este contenedor corriendo".
+Es el equivalente al servicio "app" de tu docker-compose.
+*/ -}}
+{{- $name := include "call-analytics.name" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+    {{- include "hpe-ezua.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "call-analytics.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "call-analytics.selectorLabels" . | nindent 8 }}
+        {{- include "hpe-ezua.labels" . | nindent 8 }}
+      annotations:
+        # Si cambia el ConfigMap o el Secret, cambia este numero y los pods se reinician solos.
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+    spec:
+      # No inyectar variables de entorno de los demas Services del namespace
+      enableServiceLinks: false
+      # PCAI no deja correr como root. 10001 es el USER de tu Dockerfile.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8501   # el puerto que abre streamlit en tu Dockerfile
+          # Las tres fuentes de variables de entorno (lo que antes era el .env):
+          envFrom:
+            - configMapRef:
+                name: {{ $name }}-config        # no secretas
+            - secretRef:
+                name: {{ $name }}-secret        # credenciales internas (DB y S3)
+            - secretRef:
+                name: {{ .Values.credentialsSecret }}   # tokens, el que creaste con kubectl
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          # Streamlit responde "ok" en esta ruta cuando esta sano
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            failureThreshold: 5
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            # ffmpeg y streamlit escriben archivos temporales en /tmp
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi

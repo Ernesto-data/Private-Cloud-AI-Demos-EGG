@@ -1,0 +1,25 @@
+{{- /*
+VirtualService = la "puerta" de Istio que publica tu app en una URL.
+Sin esto la app solo se ve desde adentro del cluster.
+Dice: "lo que llegue al host call-analytics.<dominio> mandalo al Service de la app".
+La plataforma lo crea con sus propios permisos al importar el chart.
+*/ -}}
+{{- $name := include "call-analytics.name" . }}
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+spec:
+  gateways:
+    - {{ .Values.ezua.virtualService.istioGateway | required "Falta ezua.virtualService.istioGateway" }}
+  hosts:
+    - {{ .Values.ezua.virtualService.endpoint | required "Falta ezua.virtualService.endpoint" }}
+  http:
+    - route:
+        - destination:
+            host: {{ $name }}.{{ .Release.Namespace }}.svc.cluster.local
+            port:
+              number: {{ .Values.service.port }}

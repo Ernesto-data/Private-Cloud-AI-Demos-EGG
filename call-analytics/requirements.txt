@@ -1,0 +1,7 @@
+streamlit>=1.40
+psycopg[binary]>=3.2
+boto3>=1.35
+certifi
+grpcio>=1.60
+nvidia-riva-client
+numpy

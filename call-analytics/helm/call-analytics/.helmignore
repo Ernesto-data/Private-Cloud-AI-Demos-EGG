@@ -1,0 +1,10 @@
+# Lo que NO debe entrar al .tgz del chart
+.git
+.gitignore
+.env
+.env.*
+*.tgz
+*.zip
+*.swp
+*~
+.DS_Store

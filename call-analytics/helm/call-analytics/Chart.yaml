@@ -1,0 +1,7 @@
+apiVersion: v2
+appVersion: 0.1.0
+description: Demo de analisis de llamadas (transcripcion, checklist, sentimiento y
+  resumen) para PCAI
+name: call-analytics
+type: application
+version: 0.1.0

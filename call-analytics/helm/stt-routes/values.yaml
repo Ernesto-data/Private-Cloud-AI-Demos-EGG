@@ -1,0 +1,26 @@
+# Opciones de plataforma (PCAI)
+# La plataforma reemplaza ${DOMAIN_NAME} al importar el chart.
+# Se deja autoHelm en false: el VirtualService se crea a mano en templates/ezua.
+# No hay authorizationPolicy (oauth2-proxy): este chart expone APIs con JWT, no una web con login.
+ezua:
+  autoHelm: false
+  domainName: "${DOMAIN_NAME}"
+  virtualService:
+    # Host publico para gRPC (puerto 443, HTTP/2)
+    endpoint: "stt-grpc.${DOMAIN_NAME}"
+    istioGateway: "istio-system/ezaf-gateway"
+
+# InferenceService de MLIS al que apuntan los Services (nombre del deployment en MLIS)
+target:
+  isvcName: stt-service
+
+routes:
+  grpc:
+    serviceName: stt-grpc
+    port: 50051
+  http:
+    # Service directo al puerto 9000 (REST y WebSocket), sin pasar por Knative
+    serviceName: stt-http
+    port: 9000
+    # Host publico = <subdomain>.<domainName>
+    subdomain: stt-ws

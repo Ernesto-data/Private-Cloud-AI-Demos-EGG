@@ -1,0 +1,154 @@
+{{- /*
+Postgres incluido. Son 4 objetos, todos dentro de un "if": si pones
+postgres.enabled=false (porque usas un Postgres externo), nada de esto se crea.
+
+  Secret     -> el password (solo lo ve el pod de Postgres)
+  PVC        -> el disco donde viven los datos (sobrevive a reinicios del pod).
+                Solo se crea si postgres.storage.persistent=true. Si es false, los
+                datos van en un emptyDir: la instalacion funciona en cualquier PCAI
+                (no necesita clase de almacenamiento) pero se pierden al reiniciar el pod.
+  Deployment -> el contenedor de Postgres
+  Service    -> la direccion fija "call-analytics-postgres:5432"
+*/ -}}
+{{- if .Values.postgres.enabled }}
+{{- $name := include "call-analytics.name" . }}
+{{- $pg := .Values.postgres }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $name }}-postgres-secret
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: {{ $pg.password | quote }}
+{{- if $pg.storage.persistent }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}-postgres-data
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  {{- with $pg.storage.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $pg.storage.size }}
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-postgres
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+    {{- include "hpe-ezua.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  # Recreate: el disco solo se puede montar en un pod a la vez, asi que primero
+  # se apaga el pod viejo y luego sube el nuevo.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      # OJO: el name lleva "-postgres" para que el Service de la app (que busca
+      # name=call-analytics) NO mande trafico a este pod por error.
+      app.kubernetes.io/name: {{ $name }}-postgres
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ $name }}-postgres
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- include "hpe-ezua.labels" . | nindent 8 }}
+    spec:
+      enableServiceLinks: false
+      # Lo que PCAI exige para Postgres: usuario no root (999 es el "postgres" de la
+      # imagen) y fsGroup para poder escribir en el disco montado.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ $pg.uid }}
+        runAsGroup: {{ $pg.uid }}
+        fsGroup: {{ $pg.uid }}
+        seccompProfile:
+          type: RuntimeDefault
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: postgres
+          image: {{ $pg.image | quote }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: pg
+              containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: {{ $pg.user | quote }}
+            - name: POSTGRES_DB
+              value: {{ $pg.database | quote }}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $name }}-postgres-secret
+                  key: POSTGRES_PASSWORD
+            # Los datos van en una SUBCARPETA del disco: el disco trae una carpeta
+            # "lost+found" y Postgres se niega a arrancar en una carpeta que no esta vacia.
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            {{- toYaml $pg.resources | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          {{- if $pg.storage.persistent }}
+          persistentVolumeClaim:
+            claimName: {{ $name }}-postgres-data
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}-postgres
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: {{ $name }}-postgres
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: pg
+      port: 5432
+      targetPort: pg
+      protocol: TCP
+{{- end }}

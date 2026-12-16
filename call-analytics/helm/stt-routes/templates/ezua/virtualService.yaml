@@ -1,0 +1,39 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: stt-grpc
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: stt-routes
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  gateways:
+  - {{ .Values.ezua.virtualService.istioGateway }}
+  hosts:
+  - {{ .Values.ezua.virtualService.endpoint }}
+  http:
+  - route:
+    - destination:
+        host: {{ .Values.routes.grpc.serviceName }}.{{ .Release.Namespace }}.svc.cluster.local
+        port:
+          number: {{ .Values.routes.grpc.port }}
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: stt-ws
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: stt-routes
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  gateways:
+  - {{ .Values.ezua.virtualService.istioGateway }}
+  hosts:
+  - {{ .Values.routes.http.subdomain }}.{{ .Values.ezua.domainName }}
+  http:
+  - route:
+    - destination:
+        host: {{ .Values.routes.http.serviceName }}.{{ .Release.Namespace }}.svc.cluster.local
+        port:
+          number: {{ .Values.routes.http.port }}

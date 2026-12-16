@@ -1,0 +1,115 @@
+# Este archivo es el "panel de control" del chart: aqui estan todos los valores
+# que puedes cambiar sin tocar las plantillas (carpeta templates/).
+# Es el equivalente a tu .env, pero ordenado por servicio.
+#
+# Los SECRETOS (tokens, llaves) se dejan vacios aqui y se escriben en el paso
+# "Framework Values" del wizard de Import Framework. Asi no quedan en el archivo.
+
+
+
+# ---- Opciones de plataforma (PCAI): como se publica la app ----
+# La plataforma reemplaza ${DOMAIN_NAME} por el dominio real al importar el chart.
+# autoHelm en false: el VirtualService lo creamos a mano en templates/ezua.
+# Sin bloque authorizationPolicy: la app queda abierta, sin login (demo para usuario final).
+ezua:
+  autoHelm: false
+  virtualService:
+    # URL publica de la app: https://call-analytics.<dominio>
+    endpoint: "call-analytics.${DOMAIN_NAME}"
+    istioGateway: "istio-system/ezaf-gateway"
+
+# ---- Despliegue de la app: copias, puerto y recursos ----
+# Cuantas copias de la app corren a la vez
+replicaCount: 1
+
+# Puerto del Service (Streamlit escucha en el 8501)
+service:
+  port: 8501
+
+# Cuanto reserva (requests) y hasta cuanto puede usar (limits) cada copia
+resources:
+  requests:
+    cpu: 1
+    memory: 512Mi
+  limits:
+    cpu: 2
+    memory: 2Gi
+
+# Si tu registry pide login, aqui va el nombre del Secret de pull
+imagePullSecrets: []
+
+# ---- Imagen de la app (la construyes con Docker en PCAI) ----
+image:
+  # Copia el formato que usas en el chart de Sofia (registry/usuario/nombre)
+  repository: "ernesto2397/call-analytics"
+  tag: "0.1.0"              # vacio = usa appVersion de Chart.yaml
+  pullPolicy: IfNotPresent
+
+# ---- LLM (LiteLLM) ----
+llm:
+  baseUrl: "https://litellm.example.com/v1"
+  model: "Qwen/Qwen3.8-27B-FP8-Fast"
+  extraBody: ""        # ejemplo: '{"chat_template_kwargs": {"enable_thinking": false}}'
+  
+
+# ---- STT (Parakeet por gRPC) ----
+asr:
+  # Vacio = el Service interno "stt-grpc" del mismo namespace (el del chart stt-routes)
+  grpcTarget: ""
+  grpcTls: false       # dentro del cluster va sin TLS
+  # Vacio = el Service interno "stt-http" (solo se usa en la prueba de salud)
+  baseUrl: ""
+  language: "es-US"
+  chunkSeconds: 10     # tamano de cada pedazo de audio (ASR_PEDAZO_S)
+  
+# Nombre del Secret que creas tu con kubectl. Debe tener las llaves LLM_API_KEY y ASR_API_KEY.
+credentialsSecret: "call-analytics-credentials"
+
+
+# ---- S3 para los audios ----
+s3:
+  enabled: true        # true = se despliega el SeaweedFS incluido. false = usas un S3 externo
+  endpoint: ""         # vacio = el incluido. Externo: la URL de tu S3
+  bucket: calls
+  region: us-east-1
+  accessKey: callsadmin          # demo: cambialo en el wizard si quieres
+  secretKey: callsadmin-secret   # demo: cambialo en el wizard si quieres
+  image: "chrislusf/seaweedfs:latest"   # cuando te funcione, fija una version
+  uid: 1000
+  storage:
+    # true  = disco persistente (PVC). false = emptyDir (se pierden los audios al reiniciar)
+    persistent: true
+    size: 10Gi
+    storageClass: ""   # vacio = la clase por defecto del cluster
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+# ---- Postgres ----
+postgres:
+  enabled: true        # true = se despliega el Postgres incluido. false = usas uno externo
+  databaseUrl: ""      # vacio = arma la URL del incluido. Externo: postgresql://usuario:password@host:5432/base
+  user: calls
+  password: calls_demo # demo (sin espacios). OJO: solo se usa la PRIMERA vez que arranca la base
+  database: calls
+  image: "postgres:16"
+  uid: 999             # usuario "postgres" de esa imagen (la version alpine usa 70)
+  storage:
+    # true  = disco persistente (PVC): los datos sobreviven a reinicios. Usalo en serio.
+    # false = emptyDir: instala en cualquier PCAI sin clase de almacenamiento, pero
+    #         los datos se PIERDEN si el pod se reinicia. Solo para pruebas.
+    persistent: true
+    size: 5Gi
+    storageClass: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+# ---- Certificado de una CA interna (opcional) ----
+caBundle: ""

@@ -1,0 +1,70 @@
+# Stack monolítico con servicios opcionales.
+#
+# Perfiles (se controlan con COMPOSE_PROFILES en el archivo .env):
+#   db       -> levanta Postgres incluido
+#   storage  -> levanta el S3 incluido (SeaweedFS)
+#
+# Si ya tienes Postgres o S3 en otro lado (por ejemplo en un PCAI), quita el
+# perfil que corresponda de COMPOSE_PROFILES y cambia DATABASE_URL / S3_ENDPOINT.
+# Requiere Docker Compose v2.20 o más nuevo (por "required: false").
+
+name: call-analytics
+
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file: .env
+    volumes:
+      # Aquí pones el .pem de la CA interna si tus endpoints usan una (ver CA_BUNDLE)
+      - ./certs:/certs:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+      s3:
+        condition: service_started
+        required: false
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # El servicio se llama "s3" a propósito: la app no sabe ni le importa qué hay
+  # detrás (SeaweedFS aquí, otro S3 en PCAI, AWS, etc.).
+  s3:
+    image: chrislusf/seaweedfs:latest   # cuando te funcione, fija una versión
+    profiles: ["storage"]
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    # SeaweedFS necesita un archivo de identidades para tener credenciales.
+    # Lo generamos al arrancar con las llaves del .env.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /tmp/s3.json <<EOF
+        {"identities":[{"name":"app","credentials":[{"accessKey":"$$S3_ACCESS_KEY","secretKey":"$$S3_SECRET_KEY"}],"actions":["Admin","Read","Write","List","Tagging"]}]}
+        EOF
+        exec weed server -dir=/data -master.volumeSizeLimitMB=1024 -s3 -s3.port=8333 -s3.config=/tmp/s3.json
+    ports:
+      - "127.0.0.1:8333:8333"   # API S3 (para probar con aws cli o rclone desde tu máquina)
+      - "127.0.0.1:8888:8888"   # explorador de archivos (filer) para ver lo que se sube
+    volumes:
+      - s3data:/data
+
+volumes:
+  pgdata:
+  s3data:

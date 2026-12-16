@@ -1,0 +1,30 @@
+{{- /*
+ConfigMap = las variables del .env que NO son secretas.
+Cada linea de "data" se vuelve una variable de entorno dentro del contenedor.
+*/ -}}
+{{- $name := include "call-analytics.name" . }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "call-analytics.labels" . | nindent 4 }}
+data:
+  # S3: si no escribes endpoint, usa el SeaweedFS incluido (Service "<nombre>-s3")
+  S3_ENDPOINT: {{ .Values.s3.endpoint | default (printf "http://%s-s3:8333" $name) | quote }}
+  S3_BUCKET: {{ .Values.s3.bucket | quote }}
+  S3_REGION: {{ .Values.s3.region | quote }}
+
+  LLM_BASE_URL: {{ .Values.llm.baseUrl | quote }}
+  LLM_MODEL: {{ .Values.llm.model | quote }}
+  LLM_EXTRA_BODY: {{ .Values.llm.extraBody | quote }}
+
+  # STT: si no escribes direccion, usa los Services del chart stt-routes en este namespace
+  ASR_GRPC_TARGET: {{ .Values.asr.grpcTarget | default (printf "stt-grpc.%s.svc.cluster.local:50051" .Release.Namespace) | quote }}
+  ASR_GRPC_TLS: {{ .Values.asr.grpcTls | quote }}
+  ASR_BASE_URL: {{ .Values.asr.baseUrl | default (printf "http://stt-http.%s.svc.cluster.local:9000" .Release.Namespace) | quote }}
+  ASR_LANGUAGE: {{ .Values.asr.language | quote }}
+  ASR_PEDAZO_S: {{ .Values.asr.chunkSeconds | quote }}
+
+  CA_BUNDLE: {{ .Values.caBundle | quote }}
