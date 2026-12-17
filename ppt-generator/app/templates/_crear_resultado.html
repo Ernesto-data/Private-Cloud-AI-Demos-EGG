@@ -1,0 +1,47 @@
+{% for p in problems %}<div class="msg err">{{ p }}</div>{% endfor %}
+{% for e in errors %}<div class="msg warn"><strong>{{ e.name }}</strong>: {{ e.error }}</div>{% endfor %}
+{% if error %}
+<div class="msg err">{{ error }}{% if hint %}<div class="hint">{{ hint }}</div>{% endif %}</div>
+{% endif %}
+
+{% if ok %}
+<section class="card">
+  <h2>Contexto listo</h2>
+  <ul class="sum">
+    <li><b>Plantilla</b>{{ tpl.name }}</li>
+    <li><b>Tema</b>{{ brief.tema }}</li>
+    <li><b>Diapositivas</b>{{ brief.n_slides }}, para {{ brief.audiencia }}, en {{ "inglés" if brief.idioma == "ingles" else "español" }}</li>
+    {% if brief.puntos %}<li><b>Puntos fijos</b>{{ brief.puntos | length }}</li>{% endif %}
+    {% if presentador or fecha %}<li><b>Portada</b>{{ [presentador, fecha] | select | join(", ") }}</li>{% endif %}
+  </ul>
+
+  {% if summary %}
+  <table class="kv" style="margin-top:14px">
+    <tr><th>Archivo</th><th>Piezas</th><th>Caracteres</th></tr>
+    {% for s in summary %}<tr><td>{{ s.name }}</td><td>{{ s.pieces }}</td><td>{{ "{:,}".format(s.chars) }}</td></tr>{% endfor %}
+  </table>
+  {% for s in summary %}{% for n in s.notes %}<div class="msg warn" style="margin-top:10px"><strong>{{ s.name }}</strong>: {{ n }}</div>{% endfor %}{% endfor %}
+  {% endif %}
+
+  {% if g.mode == "full" %}
+  <div class="msg ok" style="margin-top:14px">Todo el contexto cabe ({{ "{:,}".format(g.used_chars) }} de {{ "{:,}".format(g.limit_chars) }} caracteres). Se manda completo al modelo.</div>
+  {% elif g.mode == "search" %}
+  <div class="msg ok" style="margin-top:14px">El contexto es grande ({{ "{:,}".format(g.total_chars) }} caracteres). Se mandan los fragmentos más relacionados con tu tema y tus puntos ({{ "{:,}".format(g.used_chars) }} de {{ "{:,}".format(g.limit_chars) }}).</div>
+  {% endif %}
+  <div class="bar"><i style="width:{{ [pct, 100] | min }}%"></i></div>
+  <p class="hint" style="margin:0">{{ pct }}% del espacio que tiene el modelo para contexto</p>
+
+  {% for w in warns %}<div class="msg warn" style="margin-top:10px">{{ w }}</div>{% endfor %}
+
+  {% if scores %}
+  <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Qué tanto habla tu contexto de cada tema</summary>
+    <table class="kv">{% for q, s in scores %}<tr><td>{{ q }}</td><td class="score">{{ "%.2f"|format(s) }}</td></tr>{% endfor %}</table>
+  </details>
+  {% endif %}
+
+  <div class="result">
+    <p>Borrador <code>{{ draft }}</code> guardado en memoria ({{ "%.1f"|format(seconds) }} s). El siguiente paso es generar el esquema de diapositivas.</p>
+    <a class="btn" href="/esquema/{{ draft }}">Ir al esquema</a>
+  </div>
+</section>
+{% endif %}

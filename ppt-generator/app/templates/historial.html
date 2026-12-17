@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial | Generador de presentaciones</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/crear.css">
+  <link rel="stylesheet" href="/static/esquema.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark"></span>Generador de presentaciones</div>
+    <nav class="nav"><a href="/crear">Crear</a><a href="/historial" class="on">Historial</a><a href="/estado">Estado</a></nav>
+    <span class="badge">historial</span>
+  </header>
+
+  <main class="wide">
+    <section class="card">
+      <h2>Presentaciones generadas</h2>
+      <p class="hint" style="margin-top:0">Cada ficha guarda el tema, el esquema y un resumen. No se guardan tus archivos ni el PPTX: para repetir una, usa Reusar datos y vuelve a subir los archivos.</p>
+      {% if not persistent %}
+      <div class="msg warn">La carpeta de datos es temporal ({{ data_dir }}): el historial y las plantillas que subas se pierden al reiniciar el contenedor. Define <code>DATA_DIR</code> y monta un volumen ahí.</div>
+      {% else %}
+      <p class="hint">Los datos viven en <code>{{ data_dir }}</code>.</p>
+      {% endif %}
+      <div id="lista">{% include "_historial_lista.html" %}</div>
+    </section>
+  </main>
+</body>
+</html>

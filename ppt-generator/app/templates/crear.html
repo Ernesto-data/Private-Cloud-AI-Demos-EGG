@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear presentación | Generador de presentaciones</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/crear.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark"></span>Generador de presentaciones</div>
+    <nav class="nav"><a href="/crear" class="on">Crear</a><a href="/historial">Historial</a><a href="/estado">Estado</a></nav>
+    <span class="badge">1 de 3: datos</span>
+  </header>
+
+  <main class="grid">
+    <div class="col">
+      {% if prefill.note %}<div class="msg ok">{{ prefill.note }}</div>{% endif %}
+      <section class="card">
+        <h2><span class="n">1</span>Plantilla</h2>
+        {% include "_crear_picker.html" %}
+        <details class="upload">
+          <summary>Subir otra plantilla (.pptx o .potx)</summary>
+          <form hx-post="/crear/plantilla" hx-encoding="multipart/form-data" hx-target="#tpl-picker" hx-swap="outerHTML"
+                hx-disabled-elt="find button" hx-indicator="#analizando">
+            <div class="drop small">
+              Panorámica 16:9 (13.33 x 7.5 in), hasta {{ upload_mb }} MB. La app detecta sus layouts y sus colores sola.
+              <input type="file" name="file" accept=".pptx,.potx" required>
+            </div>
+            <label class="f"><b>Nombre (opcional)</b><input type="text" name="name" maxlength="60" placeholder="Por ejemplo: Corporativa clara"></label>
+            <button class="btn small" type="submit">Subir y analizar</button>
+            <span id="analizando" class="wait htmx-indicator">Analizando la plantilla...</span>
+          </form>
+        </details>
+      </section>
+
+      <form id="crear" class="card form" hx-post="/crear/preparar" hx-encoding="multipart/form-data"
+            hx-target="#resultado" hx-indicator="#preparando" hx-disabled-elt="find .go">
+        <div class="sec">
+          <h2><span class="n">2</span>Archivos de contexto</h2>
+          {% if missing %}
+          <div class="msg err">Faltan variables de entorno: {{ missing | join(", ") }}. Sin ellas no se pueden leer archivos, pero sí probar el resto.</div>
+          {% endif %}
+          <div class="drop">
+            <strong>PDF, Word, TXT o MD</strong>
+            <span>Hasta {{ max_files }} archivos de {{ max_mb }} MB. Son la fuente de lo que dirá la presentación; no se guardan.</span>
+            <input type="file" name="files" multiple accept=".pdf,.docx,.txt,.md">
+          </div>
+          <label class="f"><b>O pega texto</b><textarea name="pasted" rows="3" placeholder="Opcional"></textarea></label>
+        </div>
+
+        <div class="sec">
+          <h2><span class="n">3</span>La presentación</h2>
+          <label class="f"><b>Tema</b><input type="text" name="tema" maxlength="200" required placeholder="De qué trata la presentación" value="{{ prefill.tema or '' }}"></label>
+          <div class="three">
+            <label class="f"><b>Audiencia</b><input type="text" name="audiencia" maxlength="120" value="{{ prefill.audiencia or 'general' }}"></label>
+            <label class="f"><b>Idioma</b>
+              <select name="idioma">{% for v, l in idiomas %}<option value="{{ v }}"{% if v == prefill.idioma %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+            <label class="f"><b>Diapositivas</b><input type="number" name="n_slides" value="{{ prefill.n_slides or 8 }}" min="{{ min_slides }}" max="{{ max_slides }}"></label>
+          </div>
+          <label class="f"><b>Puntos que no pueden faltar</b>
+            <textarea name="puntos" rows="3" placeholder="Uno por línea (hasta {{ max_puntos }}). Opcional">{{ prefill.puntos or '' }}</textarea></label>
+          <div class="two">
+            <label class="f"><b>Presentador</b><input type="text" name="presentador" maxlength="80" placeholder="Opcional, sale en la portada" value="{{ prefill.presentador or '' }}"></label>
+            <label class="f"><b>Fecha</b><input type="text" name="fecha" maxlength="40" placeholder="Opcional, por ejemplo Diciembre 2026" value="{{ prefill.fecha or '' }}"></label>
+          </div>
+          <div class="row" style="margin-top:22px">
+            <button class="btn go" type="submit">Preparar</button>
+            <span id="preparando" class="wait htmx-indicator">Leyendo archivos y calculando embeddings...</span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="col">
+      {% include "_crear_info.html" %}
+      <div id="resultado"></div>
+    </div>
+  </main>
+</body>
+</html>

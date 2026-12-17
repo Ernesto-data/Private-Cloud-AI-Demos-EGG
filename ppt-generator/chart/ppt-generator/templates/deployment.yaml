@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ppt-generator.fullname" . }}
+  labels:
+    {{- include "ppt-generator.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  # Recreate: con PVC (o sin el) evita que dos pods convivan en un upgrade
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "ppt-generator.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "ppt-generator.selectorLabels" . | nindent 8 }}
+        {{- include "hpe-ezua.labels" . | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.port }}
+              protocol: TCP
+          env:
+            - name: LLM_BASE_URL
+              value: {{ .Values.llm.baseUrl | required "\nllm.baseUrl es obligatorio (URL del endpoint del LLM, termina en /v1)" | quote }}
+            - name: LLM_MODEL
+              value: {{ .Values.llm.model | required "\nllm.model es obligatorio" | quote }}
+            - name: LLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secret.name }}
+                  key: {{ .Values.secret.llmKey }}
+            - name: EMB_BASE_URL
+              value: {{ .Values.embeddings.baseUrl | required "\nembeddings.baseUrl es obligatorio" | quote }}
+            - name: EMB_MODEL
+              value: {{ .Values.embeddings.model | required "\nembeddings.model es obligatorio" | quote }}
+            - name: EMB_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secret.name }}
+                  key: {{ .Values.secret.embKey }}
+            {{- if .Values.llm.maxModelLen }}
+            - name: LLM_MAX_MODEL_LEN
+              value: {{ .Values.llm.maxModelLen | quote }}
+            {{- end }}
+            - name: LLM_THINKING
+              value: {{ .Values.llm.thinking | quote }}
+            - name: TIMEOUT_S
+              value: {{ .Values.timeoutSeconds | quote }}
+            - name: FILL_WORKERS
+              value: {{ .Values.fillWorkers | quote }}
+            {{- if .Values.tls.caConfigMap }}
+            - name: CA_BUNDLE
+              value: /etc/pcai-ca/{{ .Values.tls.caKey }}
+            {{- end }}
+            {{- if .Values.persistence.enabled }}
+            - name: DATA_DIR
+              value: {{ .Values.persistence.mountPath | quote }}
+            {{- end }}
+            {{- range $name, $value := .Values.extraEnv }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.readinessProbe.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.readinessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
+            failureThreshold: {{ .Values.readinessProbe.failureThreshold }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.livenessProbe.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.livenessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
+            failureThreshold: {{ .Values.livenessProbe.failureThreshold }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            # /tmp siempre es emptyDir: la raiz del contenedor es de solo lectura
+            - name: tmp
+              mountPath: /tmp
+            {{- if .Values.persistence.enabled }}
+            - name: data
+              mountPath: {{ .Values.persistence.mountPath }}
+            {{- end }}
+            {{- if .Values.tls.caConfigMap }}
+            - name: pcai-ca
+              mountPath: /etc/pcai-ca
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        {{- if .Values.persistence.enabled }}
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ include "ppt-generator.fullname" . }}-data
+        {{- end }}
+        {{- if .Values.tls.caConfigMap }}
+        - name: pcai-ca
+          configMap:
+            name: {{ .Values.tls.caConfigMap }}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

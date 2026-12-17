@@ -1,0 +1,7 @@
+<div class="gen">
+  <p class="hint" style="margin-top:0">El modelo arma el plan de diapositivas (qué layout y qué ideas lleva cada una). Después lo puedes corregir antes de generar el contenido.</p>
+  {% if missing %}<div class="msg err">Faltan variables de entorno: {{ missing | join(", ") }}.</div>{% endif %}
+  <form hx-post="/esquema/{{ draft }}/generar" hx-target="#esquema" hx-swap="innerHTML" hx-indicator="#generando" hx-disabled-elt="find button">
+    <button class="btn" type="submit">Generar esquema</button>
+  </form>
+</div>

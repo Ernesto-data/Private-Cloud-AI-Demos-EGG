@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estado de la conexión</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/crear.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark"></span>Generador de presentaciones</div>
+    <nav class="nav"><a href="/crear">Crear</a><a href="/historial">Historial</a><a href="/estado" class="on">Estado</a></nav>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Configuración</h2>
+      {% if s.missing %}
+      <div class="alert err">
+        <strong>Faltan variables de entorno:</strong>
+        <p>{{ s.missing | join(", ") }}</p>
+        <small>Revisa tu archivo .env y vuelve a levantar el contenedor.</small>
+      </div>
+      {% endif %}
+      <table class="kv">
+        <tr><th>LLM</th><td>{{ s.llm.model or "falta" }}</td></tr>
+        <tr><th>URL del LLM</th><td>{{ s.llm.base_url or "falta" }}</td></tr>
+        <tr><th>Token del LLM</th><td>{{ "configurado" if s.llm.api_key else "falta" }}</td></tr>
+        <tr><th>Embeddings</th><td>{{ s.emb.model or "falta" }}</td></tr>
+        <tr><th>URL de embeddings</th><td>{{ s.emb.base_url or "falta" }}</td></tr>
+        <tr><th>Token de embeddings</th><td>{{ "configurado" if s.emb.api_key else "falta" }}</td></tr>
+        <tr><th>Razonamiento del LLM</th><td>{{ "prendido" if s.llm_thinking else "apagado" }}</td></tr>
+        <tr><th>Certificado propio</th><td>{{ s.ca_bundle or "no, se usan los del sistema" }}</td></tr>
+        <tr><th>Tiempo máximo</th><td>{{ s.timeout_s | int }} s</td></tr>
+      </table>
+    </section>
+
+    <div class="col">
+      <section class="card">
+        <h2>Prueba del LLM</h2>
+        <p class="hint">Le pide una palabra y mide cuánto tarda en contestar.</p>
+        <button class="btn" hx-post="/check/llm" hx-target="#llm-result" hx-swap="innerHTML"
+                hx-disabled-elt="this" hx-indicator="#llm-wait" {% if s.missing %}disabled{% endif %}>Probar LLM</button>
+        <span id="llm-wait" class="wait">esperando al modelo...</span>
+        <div id="llm-result"></div>
+      </section>
+
+      <section class="card">
+        <h2>Prueba de embeddings</h2>
+        <p class="hint">Convierte tres frases en vectores y compara cuáles se parecen.</p>
+        <button class="btn" hx-post="/check/embeddings" hx-target="#emb-result" hx-swap="innerHTML"
+                hx-disabled-elt="this" hx-indicator="#emb-wait" {% if s.missing %}disabled{% endif %}>Probar embeddings</button>
+        <span id="emb-wait" class="wait">esperando al modelo...</span>
+        <div id="emb-result"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

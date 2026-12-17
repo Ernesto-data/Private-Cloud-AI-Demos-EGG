@@ -1,0 +1,16 @@
+<div id="tpl-picker">
+  {% if message and message.text %}<div class="msg {{ message.kind }}">{{ message.text }}</div>{% endif %}
+  <div class="tpl-picker" hx-get="/crear/plantilla-info" hx-trigger="change" hx-target="#tpl-info" hx-swap="outerHTML"
+       hx-include="[name='template_id']:checked">
+    {% for t in items %}
+    <label class="tpl-option">
+      <input type="radio" name="template_id" form="crear" value="{{ t.id }}" {% if t.id == selected %}checked{% endif %}>
+      <span class="tpl-text">
+        <span>{{ t.name }}{% if t.builtin %}<span class="tag">precargada</span>{% endif %}</span>
+        <small>{{ t.layouts }} layouts, {{ "oscura" if t.dark else "clara" }}</small>
+        <span class="swatches">{% for c in t.colors %}<i style="background:#{{ c }}"></i>{% endfor %}</span>
+      </span>
+    </label>
+    {% endfor %}
+  </div>
+</div>

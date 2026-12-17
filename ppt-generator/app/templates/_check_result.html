@@ -1,0 +1,33 @@
+{% if not ok %}
+<div class="alert err">
+  <strong>No funcionó</strong>
+  <p>{{ error }}</p>
+  {% if hint %}<p class="hint-line">{{ hint }}</p>{% endif %}
+</div>
+
+{% elif kind == "llm" %}
+<div class="alert ok">
+  <strong>Respondió</strong> en {{ "%.1f" | format(result.seconds) }} s
+  <p class="reply">{{ result.text or "(sin texto: si el razonamiento está prendido, sube max_tokens)" }}</p>
+  <small>
+    modelo {{ model }}
+    {% if result.prompt_tokens is not none %}, {{ result.prompt_tokens }} tokens de entrada y {{ result.completion_tokens }} de salida{% endif %}
+  </small>
+</div>
+
+{% elif kind == "emb" %}
+<div class="alert {{ 'ok' if works else 'err' }}">
+  <strong>{{ "Funciona" if works else "Algo raro: lo parecido no salió más cercano" }}</strong>
+  en {{ "%.1f" | format(seconds) }} s, vectores de {{ dims }} dimensiones
+  <table class="kv pairs">
+    {% for p in pairs %}
+    <tr>
+      <th>{{ p.label }}</th>
+      <td>{{ p.a }}<br>{{ p.b }}</td>
+      <td class="score">{{ "%.2f" | format(p.score) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <small>Mientras más cerca de 1, más parecido el significado. Modelo {{ model }}.</small>
+</div>
+{% endif %}

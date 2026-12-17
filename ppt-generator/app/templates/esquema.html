@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esquema | Generador de presentaciones</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/crear.css">
+  <link rel="stylesheet" href="/static/esquema.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark"></span>Generador de presentaciones</div>
+    <nav class="nav"><a href="/crear">Crear</a><a href="/historial">Historial</a><a href="/estado">Estado</a></nav>
+    <span class="badge">2 de 3: esquema y llenado</span>
+  </header>
+
+  <main class="wide">
+  {% if gone %}
+    <section class="card">
+      <h2>El borrador ya no está</h2>
+      <p class="hint">Los borradores viven en memoria: se pierden si la app se reinicia o si preparas más de 8. Vuelve a prepararlo, es rápido.</p>
+      <a class="btn" href="/crear">Volver a Crear</a>
+    </section>
+  {% else %}
+    <section class="card">
+      <div class="head">
+        <h2>Tu presentación</h2>
+        <a class="back" href="/crear">Cambiar datos</a>
+      </div>
+      <ul class="sum">
+        <li><b>Tema</b>{{ brief.tema }}</li>
+        <li><b>Plantilla</b>{{ tpl_name }}</li>
+        <li><b>Diapositivas</b>{{ brief.n_slides }}, para {{ brief.audiencia }}, en {{ "inglés" if brief.idioma == "ingles" else "español" }}</li>
+        {% if brief.puntos %}<li><b>Puntos fijos</b>{{ brief.puntos | length }}</li>{% endif %}
+        {% if presentador or fecha %}<li><b>Portada</b>{{ [presentador, fecha] | select | join(", ") }}</li>{% endif %}
+        <li><b>Contexto</b>{% if mode == "none" %}sin archivos, el modelo usa solo tu tema{% elif mode == "full" %}completo ({{ "{:,}".format(used) }} caracteres){% else %}fragmentos más relacionados ({{ n_passages }} pasajes){% endif %}</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Esquema</h2>
+      <div id="generando" class="waitbox" role="status">
+        <i class="spin"></i>
+        <div><strong>El modelo está armando el esquema...</strong>
+          <span class="hint">Lleva <b data-elapsed>0</b> s. Suele tardar entre 20 y 90 segundos, no cierres la página.</span></div>
+      </div>
+      <div id="esquema">
+        {% if editor %}
+          {% include "_esquema_editor.html" %}
+        {% else %}
+          {% include "_esquema_generar.html" %}
+        {% endif %}
+      </div>
+    </section>
+
+    <div id="deck">{% if has_job %}{% include "_deck_progreso.html" %}{% endif %}</div>
+  {% endif %}
+  </main>
+
+  <script>
+    // Cuenta los segundos mientras el modelo piensa
+    (function () {
+      var timer = null, t0 = 0;
+      function tick() {
+        var s = Math.floor((Date.now() - t0) / 1000);
+        document.querySelectorAll("[data-elapsed]").forEach(function (el) { el.textContent = s; });
+      }
+      document.body.addEventListener("htmx:beforeRequest", function () {
+        clearInterval(timer); t0 = Date.now(); tick(); timer = setInterval(tick, 500);
+      });
+      document.body.addEventListener("htmx:afterRequest", function () { clearInterval(timer); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% if not items %}
+<p class="empty">Todavía no hay presentaciones. Cuando generes la primera, aparece aquí.</p>
+{% endif %}
+{% for r in items %}
+<article class="rec">
+  <div class="rhead">
+    <div>
+      <strong>{{ r.deck_title }}</strong>
+      <div class="hint" style="margin:2px 0 0">{{ r.when }} · {{ r.template_name }} · {{ r.n_slides }} diapositivas · {{ r.idioma_label }}</div>
+    </div>
+    <div class="ract">
+      <a class="btn ghost small" href="/crear?reusar={{ r.id }}">Reusar datos</a>
+      <form hx-post="/historial/{{ r.id }}/borrar" hx-target="#lista" hx-swap="innerHTML" hx-confirm="¿Borrar esta ficha del historial?">
+        <button class="btn ghost small danger" type="submit">Borrar</button>
+      </form>
+    </div>
+  </div>
+  {% if r.summary %}<p class="rsum">{{ r.summary }}</p>
+  {% elif r.summary_error %}<p class="hint">No se pudo escribir el resumen ({{ r.summary_error }}).</p>{% endif %}
+  <details>
+    <summary class="hint" style="cursor:pointer">Esquema y datos</summary>
+    <ul class="sum">
+      <li><b>Tema</b>{{ r.tema }}</li>
+      <li><b>Audiencia</b>{{ r.audiencia }}</li>
+      {% if r.presentador or r.fecha %}<li><b>Portada</b>{{ [r.presentador, r.fecha] | select | join(", ") }}</li>{% endif %}
+      {% if r.files %}<li><b>Archivos usados</b>{{ r.files | join(", ") }}</li>{% endif %}
+      {% if r.stats %}<li><b>Resultado</b>{{ r.stats.ok }} sin observaciones, {{ r.stats.warn }} con avisos, {{ r.stats.bad }} con problemas ({{ r.stats.seconds }} s)</li>{% endif %}
+    </ul>
+    {% if r.puntos %}<p class="hint" style="margin-bottom:2px">Puntos fijos</p><ol class="outl">{% for p in r.puntos %}<li>{{ p }}</li>{% endfor %}</ol>{% endif %}
+    <p class="hint" style="margin-bottom:2px">Diapositivas</p>
+    <ol class="outl">
+      {% for s in r.slides %}<li><span class="lay">{{ s.layout }}</span> {{ s.purpose }}</li>{% endfor %}
+    </ol>
+  </details>
+</article>
+{% endfor %}

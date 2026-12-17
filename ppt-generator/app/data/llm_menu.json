@@ -1,0 +1,489 @@
+[
+ {
+  "layout": "Cover 1",
+  "role": "portada",
+  "when_to_use": "Portada principal con fondo degradado. Primera slide de la presentación.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 52
+   },
+   "subtitle": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 62
+   },
+   "meta": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 79,
+    "hint": "autor y fecha"
+   }
+  }
+ },
+ {
+  "layout": "Title Slide",
+  "role": "portada",
+  "when_to_use": "Portada sobria sin degradado. Alternativa a Cover 1 para un tono más formal.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 59
+   },
+   "subtitle": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 51
+   },
+   "meta": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 42,
+    "hint": "fecha"
+   }
+  }
+ },
+ {
+  "layout": "Divider 1",
+  "role": "divisor",
+  "when_to_use": "Separador de sección con título grande. Alterna con Divider 2 para variar.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 35
+   },
+   "subtitle": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 40
+   }
+  }
+ },
+ {
+  "layout": "Divider 2",
+  "role": "divisor",
+  "when_to_use": "Separador de sección con título grande. Alterna con Divider 1 para variar.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 35
+   },
+   "subtitle": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 40
+   }
+  }
+ },
+ {
+  "layout": "Agenda",
+  "role": "agenda",
+  "when_to_use": "Lista de los temas de la presentación, de 3 a 6. Una sola vez, al inicio.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "item_1": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 79
+   },
+   "item_2": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 79
+   },
+   "item_3": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 79
+   },
+   "item_4": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 79
+   },
+   "item_5": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 79
+   },
+   "item_6": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 79
+   }
+  }
+ },
+ {
+  "layout": "Title and Content",
+  "role": "contenido",
+  "when_to_use": "Slide de texto general: título y lista de puntos. El layout por defecto.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 1329,
+    "max_lines": 17
+   }
+  }
+ },
+ {
+  "layout": "Title, Subtitle and Content",
+  "role": "contenido",
+  "when_to_use": "Igual que Title and Content pero con una línea de subtítulo que resume la idea de la slide.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "subtitle": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 72
+   },
+   "content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 1173,
+    "max_lines": 15
+   }
+  }
+ },
+ {
+  "layout": "Two Content",
+  "role": "contenido",
+  "when_to_use": "Dos bloques de contenido lado a lado, sin encabezados.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "left": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 606,
+    "max_lines": 17
+   },
+   "right": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 606,
+    "max_lines": 17
+   }
+  }
+ },
+ {
+  "layout": "Three Content",
+  "role": "contenido",
+  "when_to_use": "Tres bloques de contenido en columnas, sin encabezados.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "left": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 375,
+    "max_lines": 17
+   },
+   "center": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 375,
+    "max_lines": 17
+   },
+   "right": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 375,
+    "max_lines": 17
+   }
+  }
+ },
+ {
+  "layout": "Two Content and Headings",
+  "role": "comparativo",
+  "when_to_use": "Comparar o contrastar dos cosas: cada columna con su encabezado y su contenido.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "left_heading": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 34
+   },
+   "left_content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 535,
+    "max_lines": 15
+   },
+   "right_heading": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 34
+   },
+   "right_content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 535,
+    "max_lines": 15
+   }
+  }
+ },
+ {
+  "layout": "Three Content and Headings",
+  "role": "comparativo",
+  "when_to_use": "Tres pilares, etapas u opciones: cada columna con su encabezado y su contenido.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "col1_heading": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 22
+   },
+   "col1_content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 331,
+    "max_lines": 15
+   },
+   "col2_heading": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 22
+   },
+   "col2_content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 331,
+    "max_lines": 15
+   },
+   "col3_heading": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 22
+   },
+   "col3_content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 331,
+    "max_lines": 15
+   }
+  }
+ },
+ {
+  "layout": "Picture with Content",
+  "role": "imagen",
+  "when_to_use": "Una imagen grande a la izquierda y un texto corto a la derecha. Para diagramas o capturas con explicación.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "picture": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.47
+   },
+   "content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 361,
+    "max_lines": 17
+   }
+  }
+ },
+ {
+  "layout": "Two Pictures with Text",
+  "role": "imagen",
+  "when_to_use": "Dos imágenes lado a lado, cada una con un texto debajo.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "picture_left": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.78
+   },
+   "caption_left": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 267
+   },
+   "picture_right": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.78
+   },
+   "caption_right": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 267
+   }
+  }
+ },
+ {
+  "layout": "Three Pictures with Text",
+  "role": "imagen",
+  "when_to_use": "Tres imágenes en fila, cada una con un texto debajo.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 47
+   },
+   "picture_1": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.17
+   },
+   "caption_1": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 172
+   },
+   "picture_2": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.17
+   },
+   "caption_2": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 172
+   },
+   "picture_3": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.17
+   },
+   "caption_3": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 172
+   }
+  }
+ },
+ {
+  "layout": "Edge-To-Edge Picture",
+  "role": "imagen",
+  "when_to_use": "Una sola imagen a pantalla completa, sin texto ni título. Para dar impacto visual.",
+  "slots": {
+   "picture": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.78
+   }
+  }
+ },
+ {
+  "layout": "Title, Content, Picture and Data",
+  "role": "cifras",
+  "when_to_use": "Resaltar una cifra clave junto a una imagen y un texto de apoyo.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 27
+   },
+   "content": {
+    "kind": "bullets",
+    "required": true,
+    "max_chars": 318,
+    "max_lines": 15
+   },
+   "picture": {
+    "kind": "picture",
+    "required": true,
+    "aspect": 1.16
+   },
+   "big_number": {
+    "kind": "number",
+    "required": true,
+    "max_chars": 9,
+    "hint": "la cifra con su unidad, por ejemplo 45% o 3.2x"
+   },
+   "number_label": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 63,
+    "hint": "qué significa la cifra"
+   }
+  }
+ },
+ {
+  "layout": "Text, Quote or Statement 1",
+  "role": "mensaje",
+  "when_to_use": "Una sola frase o mensaje fuerte que se quiere remarcar.",
+  "slots": {
+   "statement": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 45
+   }
+  }
+ },
+ {
+  "layout": "Quote",
+  "role": "mensaje",
+  "when_to_use": "Una cita textual de una persona o documento, con su autor.",
+  "slots": {
+   "quote": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 137
+   },
+   "author": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 51
+   }
+  }
+ },
+ {
+  "layout": "Thank You",
+  "role": "cierre",
+  "when_to_use": "Última slide: agradecimiento y datos de contacto.",
+  "slots": {
+   "title": {
+    "kind": "text",
+    "required": true,
+    "max_chars": 17
+   },
+   "contact": {
+    "kind": "text",
+    "required": false,
+    "max_chars": 204,
+    "hint": "nombre y contacto del presentador"
+   }
+  }
+ }
+]

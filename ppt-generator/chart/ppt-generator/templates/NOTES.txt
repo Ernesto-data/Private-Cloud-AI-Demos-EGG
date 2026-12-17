@@ -1,0 +1,12 @@
+ppt-generator {{ .Chart.AppVersion }} instalado en el namespace {{ .Release.Namespace }}.
+
+URL: https://{{ .Values.ezua.virtualService.endpoint }}
+
+Revisar:
+  kubectl get po -n {{ .Release.Namespace }}
+  kubectl get virtualservice -n {{ .Release.Namespace }}
+  kubectl logs -n {{ .Release.Namespace }} deploy/{{ include "ppt-generator.fullname" . }}
+
+Si el pod sale CreateContainerConfigError, falta el Secret {{ .Values.secret.name }}:
+  kubectl create secret generic {{ .Values.secret.name }} -n {{ .Release.Namespace }} \
+    --from-literal={{ .Values.secret.llmKey }}=... --from-literal={{ .Values.secret.embKey }}=...

@@ -1,0 +1,19 @@
+# Secretos: nunca se suben
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Archivos de prueba y salidas locales
+muestras/
+salida/
+/data/
+
+# Chart de Helm: los paquetes y renders se generan, no se guardan
+*.tgz
+render.yaml
+
+# Sistema
+.DS_Store
+Thumbs.db

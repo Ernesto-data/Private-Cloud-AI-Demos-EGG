@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contexto | Generador de presentaciones</title>
+  <script src="/static/htmx.min.js"></script>
+  <style>
+    :root { --ink:#1d2327; --muted:#5d6970; --line:#d9dee1; --accent:#01a982; --bg:#f6f8f9; --warn:#fff4d6; --bad:#fde8e8; }
+    * { box-sizing: border-box; }
+    body { font: 15px/1.5 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+    main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 22px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; }
+    input[type=file], textarea, input[type=text], select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+    textarea { min-height: 90px; resize: vertical; }
+    button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 12px; }
+    button:hover { filter: brightness(0.93); }
+    .htmx-indicator { opacity: 0; margin-left: 10px; color: var(--muted); }
+    .htmx-request.htmx-indicator { opacity: 1; }
+    .row { display: flex; gap: 12px; align-items: end; }
+    .row > div:first-child { flex: 1; }
+    .row > div:last-child { width: 120px; }
+    .box { border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+    .warn { background: var(--warn); }
+    .bad { background: var(--bad); }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; }
+    .hit { border-top: 1px solid var(--line); padding: 12px 0; }
+    .hit:first-child { border-top: 0; }
+    .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    .bar { flex: 0 0 140px; height: 8px; background: #e6ebee; border-radius: 4px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--accent); }
+    .score { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .snippet { margin: 6px 0 0; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    pre { white-space: pre-wrap; word-wrap: break-word; font: 13px/1.5 ui-monospace, Consolas, monospace; background: var(--bg); padding: 10px; border-radius: 6px; margin: 6px 0 0; }
+    .hint { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Contexto: prueba de ingesta y búsqueda</h1>
+  <p class="sub">Paso 3. Sube los documentos, la app los lee, los parte y calcula embeddings. Después busca por significado.</p>
+
+  {% if missing %}
+  <div class="box bad">Faltan variables de entorno: {{ missing | join(", ") }}</div>
+  {% endif %}
+
+  <div class="card">
+    <h2>1. Documentos de contexto</h2>
+    <form hx-post="/contexto/subir" hx-encoding="multipart/form-data" hx-target="#panel" hx-indicator="#cargando">
+      <label for="files">Archivos (PDF, Word, TXT o MD)</label>
+      <input id="files" type="file" name="files" multiple accept=".pdf,.docx,.txt,.md">
+      <label for="pasted">O pega texto aquí</label>
+      <textarea id="pasted" name="pasted" placeholder="Opcional"></textarea>
+      <button type="submit">Procesar</button>
+      <span id="cargando" class="htmx-indicator">Procesando, puede tardar unos segundos...</span>
+    </form>
+  </div>
+
+  <div id="panel"></div>
+</main>
+</body>
+</html>

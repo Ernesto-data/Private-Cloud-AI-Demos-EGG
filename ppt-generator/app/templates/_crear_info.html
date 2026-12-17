@@ -1,0 +1,32 @@
+<section class="card" id="tpl-info" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <h2>Plantilla elegida</h2>
+  <p style="margin:0"><strong>{{ info.name }}</strong>
+    <span class="tag">{{ "oscura" if info.dark else "clara" }}</span>
+    {% if info.builtin %}<span class="tag">precargada</span>{% endif %}</p>
+  <div class="swatches" style="gap:6px">
+    {% for c in info.colors %}<i style="background:#{{ c }};width:28px;height:14px"></i>{% endfor %}
+  </div>
+  <div class="roles">
+    {% set labels = {"portada": "portada", "divisor": "divisores", "agenda": "agenda", "contenido": "de contenido",
+                     "comparativo": "con encabezados", "texto": "de texto corto", "cierre": "cierre", "mensaje": "mensaje",
+                     "imagen": "con imágenes", "cifras": "con cifras"} %}
+    {% for role, n in info.roles.items() %}<span><b>{{ n }}</b>{{ labels.get(role, role) }}</span>{% endfor %}
+  </div>
+  <ul class="sum">
+    <li><b>Layouts usables</b>{{ info.n_layouts }} ({{ info.n_off }} descartados: imágenes, citas y variantes repetidas)</li>
+    <li><b>Visuales extra</b>{% if info.components %}tarjetas, pasos, línea de tiempo, comparación, mapa, capas, gráficas y cifras, con sus colores{% else %}no, la plantilla no trae un layout con solo título{% endif %}</li>
+    <li><b>Tamaño</b>{{ info.size.width }} x {{ info.size.height }} in</li>
+    {% if info.fonts %}<li><b>Fuentes</b>{{ info.fonts.heading }} / {{ info.fonts.body }}</li>{% endif %}
+  </ul>
+  {% for w in info.warnings %}<div class="msg warn" style="margin-top:12px">{{ w }}</div>{% endfor %}
+  <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Ver los layouts</summary>
+    <ul class="layer-list">{% for l in info.layouts %}<li>{{ l }}</li>{% endfor %}</ul>
+  </details>
+  {% if not info.builtin %}
+  <form hx-post="/crear/plantilla/borrar" hx-target="#tpl-picker" hx-swap="outerHTML"
+        hx-confirm="¿Borrar la plantilla {{ info.name }}?">
+    <input type="hidden" name="template_id" value="{{ info.id }}">
+    <button class="btn ghost small danger" type="submit">Borrar esta plantilla</button>
+  </form>
+  {% endif %}
+</section>

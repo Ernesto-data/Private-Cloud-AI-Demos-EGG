@@ -1,0 +1,4 @@
+<div class="msg {{ kind }}">{{ text }}{% if hint %}<div class="hint">{{ hint }}</div>{% endif %}</div>
+{% if show == "editor" %}{% include "_esquema_editor.html" %}
+{% elif show == "generar" %}{% include "_esquema_generar.html" %}
+{% else %}<a class="btn" href="/crear">Volver a Crear</a>{% endif %}

@@ -1,0 +1,103 @@
+# Valores del chart ppt-generator. Aqui NO van tokens: viven en un Secret que creas con kubectl.
+
+# Una sola replica: los borradores y el avance del llenado viven en la memoria del proceso.
+replicaCount: 1
+
+image:
+  repository: ernesto2397/ppt-generator
+  tag: "1.0.1"
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  port: 8000
+
+# ---- Modelos (los mismos que usas en tu .env, sin las llaves) ----
+llm:
+  baseUrl: "https://litellm.aie-d3.dmo.ctc.int.hpe.com/v1"          # ejemplo: https://<endpoint del modelo>/v1
+  model: "Qwen/Qwen3.8-27B-FP8-Fast"            # nombre del modelo tal como lo sirve el endpoint
+  maxModelLen: 0       # ventana en tokens; 0 = la app la detecta sola
+  thinking: false      # Qwen 3.8: razonamiento apagado
+embeddings:
+  baseUrl: "https://emb-hf-bge.project-user-ernesto-garibay.serving.aie-d3.dmo.ctc.int.hpe.com/v1"
+  model: "BAAI/bge-m3"
+
+# Secret con las llaves de los dos endpoints. Lo creas tu en el namespace de la app, antes de instalar:
+#   kubectl create secret generic ppt-generator-secrets -n <namespace> \
+#     --from-literal=LLM_API_KEY=... --from-literal=EMB_API_KEY=...
+secret:
+  name: ppt-generator-secrets
+  llmKey: LLM_API_KEY
+  embKey: EMB_API_KEY
+
+# ConfigMap del certificado raiz de PCAI (para confiar en los endpoints con TLS privado).
+# Vacio = no se monta nada y CA_BUNDLE queda sin definir.
+tls:
+  caConfigMap: ""
+  caKey: ezaf-root-ca.crt
+
+timeoutSeconds: 120    # un modelo apagado tarda en arrancar (cold start)
+fillWorkers: 3         # llamadas al LLM en paralelo al llenar diapositivas
+extraEnv: {}           # cualquier otra variable: NOMBRE: valor
+
+# ---- Datos ----
+# Apagado: la app guarda todo en /tmp (emptyDir), igual que tus demos: se pierde al reiniciar el pod.
+# Encendido: monta un PVC y pone DATA_DIR. Sirve para ver como seria en produccion.
+persistence:
+  enabled: false
+  size: 2Gi
+  storageClass: ""
+  mountPath: /data
+
+# ---- Seguridad (PCAI corre los pods sin root) ----
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+# ---- Salud: es lo que hace que el pod aparezca Ready ----
+readinessProbe:
+  path: /healthz
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 3
+  failureThreshold: 6
+livenessProbe:
+  path: /healthz
+  initialDelaySeconds: 20
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 5
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# ---- PCAI (Import Framework) ----
+ezua:
+  domainName: "${DOMAIN_NAME}"
+  # false: el VirtualService lo crea este chart (templates/ezua), no el autoHelm de PCAI.
+  autoHelm: false
+  virtualService:
+    endpoint: "ppt-generator.${DOMAIN_NAME}"
+    istioGateway: "istio-system/ezaf-gateway"
+    timeout: 600s      # tope de espera por respuesta (subida de PDFs, esquema con el LLM)

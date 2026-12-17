@@ -1,0 +1,51 @@
+{% for e in errors %}
+<div class="box warn"><strong>{{ e.name }}</strong>: {{ e.error }}</div>
+{% endfor %}
+
+{% if error %}
+<div class="box bad">
+  {{ error }}
+  {% if hint %}<div class="hint">{{ hint }}</div>{% endif %}
+</div>
+{% endif %}
+
+{% if ok %}
+<div class="card">
+  <h2>2. Lo que se leyó</h2>
+  <table>
+    <tr><th>Archivo</th><th>Piezas</th><th>Caracteres</th><th>Chunks</th></tr>
+    {% for s in summary %}
+    <tr><td>{{ s.name }}</td><td>{{ s.pieces }}</td><td>{{ "{:,}".format(s.chars) }}</td><td>{{ s.chunks }}</td></tr>
+    {% endfor %}
+  </table>
+  {% for s in summary %}{% for n in s.notes %}
+  <div class="box warn"><strong>{{ s.name }}</strong>: {{ n }}</div>
+  {% endfor %}{% endfor %}
+  <p class="hint">{{ n_chunks }} chunks, vectores de {{ dims }} dimensiones, calculados en {{ "%.1f"|format(seconds) }} s.</p>
+</div>
+
+<div class="card">
+  <h2>3. Busca por significado</h2>
+  <form hx-post="/contexto/buscar" hx-target="#resultados" hx-indicator="#buscando">
+    <input type="hidden" name="sid" value="{{ sid }}">
+    <div class="row">
+      <div>
+        <label for="question">Pregunta</label>
+        <input id="question" type="text" name="question" placeholder="Escribe una pregunta sobre tus documentos" autocomplete="off">
+      </div>
+      <div>
+        <label for="k">Resultados</label>
+        <select id="k" name="k">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="8">8</option>
+          <option value="12">12</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit">Buscar</button>
+    <span id="buscando" class="htmx-indicator">Buscando...</span>
+  </form>
+  <div id="resultados"></div>
+</div>
+{% endif %}

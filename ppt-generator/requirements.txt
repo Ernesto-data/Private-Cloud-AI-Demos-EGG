@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+openai
+httpx
+pypdf
+python-docx
+numpy
+fonttools
+python-pptx

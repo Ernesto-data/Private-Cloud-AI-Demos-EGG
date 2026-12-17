@@ -1,0 +1,1315 @@
+{
+  "schema_version": 1,
+  "template_id": "hpe-dark-standard-r8",
+  "name": "HPE Dark Standard R8",
+  "source_file": "template.potx",
+  "source_sha256": "205c74e5773a5bf663ccf92c6725988c2b5196f4b9ef7b5dbaa4bb9421a4ce68",
+  "slide_size_in": {
+    "width": 13.33,
+    "height": 7.5
+  },
+  "theme": {
+    "name": "HPE Dark",
+    "fonts": {
+      "heading": "HPE Graphik Semibold",
+      "body": "HPE Graphik"
+    },
+    "colors": {
+      "dk1": "292D3A",
+      "lt1": "window",
+      "dk2": "B1B9BE",
+      "lt2": "535C66",
+      "accent1": "00E0AF",
+      "accent2": "9B84FC",
+      "accent3": "65AEF9",
+      "accent4": "62E5F6",
+      "accent5": "C98AD4",
+      "accent6": "DB72B8",
+      "hlink": "00E0AF",
+      "folHlink": "9B84FC"
+    }
+  },
+  "capacity_note": "Valores aproximados: chars_per_line = ancho util * 72 / (pt * 0.52); lineas = alto * 72 / (pt * 1.2, o 1.3 en bullets); max_chars = 85% del total.",
+  "layouts": [
+    {
+      "index": 0,
+      "name": "Cover 1",
+      "role": "portada",
+      "when_to_use": "Portada principal con fondo degradado. Primera slide de la presentación.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "CENTER_TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 1.98,
+          "w": 10.95,
+          "h": 1.72,
+          "placeholder_name": "Title 2",
+          "font_pt": 48.0,
+          "approx_chars_per_line": 31,
+          "max_lines": 2,
+          "max_chars": 52
+        },
+        "subtitle": {
+          "idx": 1,
+          "type": "SUBTITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 3.75,
+          "w": 10.95,
+          "h": 0.45,
+          "placeholder_name": "Subtitle 3",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 74,
+          "max_lines": 1,
+          "max_chars": 62
+        },
+        "meta": {
+          "idx": 23,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.41,
+          "y": 4.2,
+          "w": 10.95,
+          "h": 0.37,
+          "placeholder_name": "Text Placeholder 4",
+          "hint": "autor y fecha",
+          "font_pt": 16.0,
+          "approx_chars_per_line": 93,
+          "max_lines": 1,
+          "max_chars": 79
+        }
+      }
+    },
+    {
+      "index": 49,
+      "name": "Title Slide",
+      "role": "portada",
+      "when_to_use": "Portada sobria sin degradado. Alternativa a Cover 1 para un tono más formal.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 2.04,
+          "w": 12.49,
+          "h": 2.08,
+          "placeholder_name": "Title 2",
+          "font_pt": 48.0,
+          "approx_chars_per_line": 35,
+          "max_lines": 2,
+          "max_chars": 59
+        },
+        "subtitle": {
+          "idx": 1,
+          "type": "SUBTITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 4.33,
+          "w": 9.0,
+          "h": 0.48,
+          "placeholder_name": "Subtitle 3",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 60,
+          "max_lines": 1,
+          "max_chars": 51
+        },
+        "meta": {
+          "idx": 13,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.41,
+          "y": 4.84,
+          "w": 6.0,
+          "h": 0.37,
+          "placeholder_name": "Date 4",
+          "hint": "fecha",
+          "font_pt": 16.0,
+          "approx_chars_per_line": 50,
+          "max_lines": 1,
+          "max_chars": 42
+        }
+      }
+    },
+    {
+      "index": 7,
+      "name": "Divider 1",
+      "role": "divisor",
+      "when_to_use": "Separador de sección con título grande. Alterna con Divider 2 para variar.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 1.57,
+          "w": 9.4,
+          "h": 2.02,
+          "placeholder_name": "Title 1",
+          "font_pt": 60.0,
+          "approx_chars_per_line": 21,
+          "max_lines": 2,
+          "max_chars": 35
+        },
+        "subtitle": {
+          "idx": 1,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.41,
+          "y": 3.75,
+          "w": 7.25,
+          "h": 0.4,
+          "placeholder_name": "Text Placeholder 2",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 48,
+          "max_lines": 1,
+          "max_chars": 40
+        }
+      }
+    },
+    {
+      "index": 8,
+      "name": "Divider 2",
+      "role": "divisor",
+      "when_to_use": "Separador de sección con título grande. Alterna con Divider 1 para variar.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 1.57,
+          "w": 9.4,
+          "h": 2.02,
+          "placeholder_name": "Title 1",
+          "font_pt": 60.0,
+          "approx_chars_per_line": 21,
+          "max_lines": 2,
+          "max_chars": 35
+        },
+        "subtitle": {
+          "idx": 1,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.41,
+          "y": 3.75,
+          "w": 7.25,
+          "h": 0.4,
+          "placeholder_name": "Text Placeholder 2",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 48,
+          "max_lines": 1,
+          "max_chars": 40
+        }
+      }
+    },
+    {
+      "index": 52,
+      "name": "Agenda",
+      "role": "agenda",
+      "when_to_use": "Lista de los temas de la presentación, de 3 a 6. Una sola vez, al inicio.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "item_1": {
+          "idx": 12,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.45,
+          "y": 1.17,
+          "w": 12.43,
+          "h": 0.69,
+          "placeholder_name": "Text Placeholder 2",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 94,
+          "max_lines": 1,
+          "max_chars": 79
+        },
+        "item_2": {
+          "idx": 13,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.45,
+          "y": 2.11,
+          "w": 12.43,
+          "h": 0.69,
+          "placeholder_name": "Text Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 94,
+          "max_lines": 1,
+          "max_chars": 79
+        },
+        "item_3": {
+          "idx": 14,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.45,
+          "y": 3.05,
+          "w": 12.43,
+          "h": 0.69,
+          "placeholder_name": "Text Placeholder 4",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 94,
+          "max_lines": 1,
+          "max_chars": 79
+        },
+        "item_4": {
+          "idx": 15,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.45,
+          "y": 3.99,
+          "w": 12.43,
+          "h": 0.69,
+          "placeholder_name": "Text Placeholder 5",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 94,
+          "max_lines": 1,
+          "max_chars": 79
+        },
+        "item_5": {
+          "idx": 16,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.45,
+          "y": 4.93,
+          "w": 12.43,
+          "h": 0.69,
+          "placeholder_name": "Text Placeholder 6",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 94,
+          "max_lines": 1,
+          "max_chars": 79
+        },
+        "item_6": {
+          "idx": 18,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.45,
+          "y": 5.87,
+          "w": 12.43,
+          "h": 0.69,
+          "placeholder_name": "Text Placeholder 7",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 94,
+          "max_lines": 1,
+          "max_chars": 79
+        }
+      }
+    },
+    {
+      "index": 11,
+      "name": "Title and Content",
+      "role": "contenido",
+      "when_to_use": "Slide de texto general: título y lista de puntos. El layout por defecto.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "content": {
+          "idx": 1,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.42,
+          "y": 1.27,
+          "w": 12.47,
+          "h": 5.57,
+          "placeholder_name": "Content Placeholder 2",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 92,
+          "max_lines": 17,
+          "max_chars": 1329
+        }
+      }
+    },
+    {
+      "index": 13,
+      "name": "Title, Subtitle and Content",
+      "role": "contenido",
+      "when_to_use": "Igual que Title and Content pero con una línea de subtítulo que resume la idea de la slide.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "subtitle": {
+          "idx": 13,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.93,
+          "w": 12.5,
+          "h": 0.4,
+          "placeholder_name": "Subtitle 2",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 85,
+          "max_lines": 1,
+          "max_chars": 72
+        },
+        "content": {
+          "idx": 18,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.41,
+          "y": 1.69,
+          "w": 12.5,
+          "h": 5.17,
+          "placeholder_name": "Content Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 92,
+          "max_lines": 15,
+          "max_chars": 1173
+        }
+      }
+    },
+    {
+      "index": 16,
+      "name": "Two Content",
+      "role": "contenido",
+      "when_to_use": "Dos bloques de contenido lado a lado, sin encabezados.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "left": {
+          "idx": 17,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.42,
+          "y": 1.27,
+          "w": 6.04,
+          "h": 5.58,
+          "placeholder_name": "Content Placeholder 2",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 42,
+          "max_lines": 17,
+          "max_chars": 606
+        },
+        "right": {
+          "idx": 18,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 6.85,
+          "y": 1.27,
+          "w": 6.04,
+          "h": 5.58,
+          "placeholder_name": "Content Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 42,
+          "max_lines": 17,
+          "max_chars": 606
+        }
+      }
+    },
+    {
+      "index": 22,
+      "name": "Three Content",
+      "role": "contenido",
+      "when_to_use": "Tres bloques de contenido en columnas, sin encabezados.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "left": {
+          "idx": 17,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.42,
+          "y": 1.27,
+          "w": 3.97,
+          "h": 5.58,
+          "placeholder_name": "Content Placeholder 2",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 17,
+          "max_chars": 375
+        },
+        "center": {
+          "idx": 18,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 4.67,
+          "y": 1.27,
+          "w": 3.97,
+          "h": 5.58,
+          "placeholder_name": "Content Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 17,
+          "max_chars": 375
+        },
+        "right": {
+          "idx": 19,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 8.92,
+          "y": 1.27,
+          "w": 3.97,
+          "h": 5.58,
+          "placeholder_name": "Content Placeholder 4",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 17,
+          "max_chars": 375
+        }
+      }
+    },
+    {
+      "index": 20,
+      "name": "Two Content and Headings",
+      "role": "comparativo",
+      "when_to_use": "Comparar o contrastar dos cosas: cada columna con su encabezado y su contenido.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "left_heading": {
+          "idx": 19,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 1.23,
+          "w": 6.04,
+          "h": 0.4,
+          "placeholder_name": "Heading 2",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 40,
+          "max_lines": 1,
+          "max_chars": 34
+        },
+        "left_content": {
+          "idx": 17,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.41,
+          "y": 1.69,
+          "w": 6.04,
+          "h": 5.17,
+          "placeholder_name": "Content Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 42,
+          "max_lines": 15,
+          "max_chars": 535
+        },
+        "right_heading": {
+          "idx": 21,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 6.85,
+          "y": 1.23,
+          "w": 6.04,
+          "h": 0.4,
+          "placeholder_name": "Heading 4",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 40,
+          "max_lines": 1,
+          "max_chars": 34
+        },
+        "right_content": {
+          "idx": 20,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 6.85,
+          "y": 1.69,
+          "w": 6.04,
+          "h": 5.17,
+          "placeholder_name": "Content Placeholder 5",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 42,
+          "max_lines": 15,
+          "max_chars": 535
+        }
+      }
+    },
+    {
+      "index": 26,
+      "name": "Three Content and Headings",
+      "role": "comparativo",
+      "when_to_use": "Tres pilares, etapas u opciones: cada columna con su encabezado y su contenido.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.51,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "col1_heading": {
+          "idx": 19,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 1.25,
+          "w": 3.97,
+          "h": 0.4,
+          "placeholder_name": "Heading 2",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 1,
+          "max_chars": 22
+        },
+        "col1_content": {
+          "idx": 17,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.41,
+          "y": 1.69,
+          "w": 3.97,
+          "h": 5.17,
+          "placeholder_name": "Content Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 15,
+          "max_chars": 331
+        },
+        "col2_heading": {
+          "idx": 23,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 4.68,
+          "y": 1.25,
+          "w": 3.97,
+          "h": 0.4,
+          "placeholder_name": "Heading 4",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 1,
+          "max_chars": 22
+        },
+        "col2_content": {
+          "idx": 18,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 4.68,
+          "y": 1.69,
+          "w": 3.97,
+          "h": 5.17,
+          "placeholder_name": "Content Placeholder 5",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 15,
+          "max_chars": 331
+        },
+        "col3_heading": {
+          "idx": 21,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 8.95,
+          "y": 1.25,
+          "w": 3.97,
+          "h": 0.4,
+          "placeholder_name": "Heading 6",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 1,
+          "max_chars": 22
+        },
+        "col3_content": {
+          "idx": 22,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 8.95,
+          "y": 1.69,
+          "w": 3.97,
+          "h": 5.17,
+          "placeholder_name": "Content Placeholder 7",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 26,
+          "max_lines": 15,
+          "max_chars": 331
+        }
+      }
+    },
+    {
+      "index": 32,
+      "name": "Picture with Content",
+      "role": "imagen",
+      "when_to_use": "Una imagen grande a la izquierda y un texto corto a la derecha. Para diagramas o capturas con explicación.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "picture": {
+          "idx": 18,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 0.42,
+          "y": 1.09,
+          "w": 8.17,
+          "h": 5.57,
+          "placeholder_name": "Picture Placeholder 2",
+          "aspect": 1.47
+        },
+        "content": {
+          "idx": 22,
+          "type": "OBJECT",
+          "kind": "bullets",
+          "required": true,
+          "x": 9.07,
+          "y": 1.09,
+          "w": 3.8,
+          "h": 5.58,
+          "placeholder_name": "Content Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 25,
+          "max_lines": 17,
+          "max_chars": 361
+        }
+      }
+    },
+    {
+      "index": 33,
+      "name": "Two Pictures with Text",
+      "role": "imagen",
+      "when_to_use": "Dos imágenes lado a lado, cada una con un texto debajo.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "picture_left": {
+          "idx": 18,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 0.42,
+          "y": 1.09,
+          "w": 6.08,
+          "h": 3.43,
+          "placeholder_name": "Picture Placeholder 2",
+          "aspect": 1.78
+        },
+        "caption_left": {
+          "idx": 14,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 4.57,
+          "w": 6.09,
+          "h": 2.17,
+          "placeholder_name": "Text Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 45,
+          "max_lines": 7,
+          "max_chars": 267
+        },
+        "picture_right": {
+          "idx": 20,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 6.8,
+          "y": 1.08,
+          "w": 6.08,
+          "h": 3.43,
+          "placeholder_name": "Picture Placeholder 4",
+          "aspect": 1.78
+        },
+        "caption_right": {
+          "idx": 25,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 6.8,
+          "y": 4.52,
+          "w": 6.09,
+          "h": 2.22,
+          "placeholder_name": "Text Placeholder 5",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 45,
+          "max_lines": 7,
+          "max_chars": 267
+        }
+      }
+    },
+    {
+      "index": 34,
+      "name": "Three Pictures with Text",
+      "role": "imagen",
+      "when_to_use": "Tres imágenes en fila, cada una con un texto debajo.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 12.5,
+          "h": 0.45,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 56,
+          "max_lines": 1,
+          "max_chars": 47
+        },
+        "picture_1": {
+          "idx": 18,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 0.41,
+          "y": 1.09,
+          "w": 4.02,
+          "h": 3.43,
+          "placeholder_name": "Picture Placeholder 2",
+          "aspect": 1.17
+        },
+        "caption_1": {
+          "idx": 14,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 4.58,
+          "w": 4.03,
+          "h": 2.17,
+          "placeholder_name": "Text Placeholder 3",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 29,
+          "max_lines": 7,
+          "max_chars": 172
+        },
+        "picture_2": {
+          "idx": 20,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 4.64,
+          "y": 1.09,
+          "w": 4.02,
+          "h": 3.43,
+          "placeholder_name": "Picture Placeholder 4",
+          "aspect": 1.17
+        },
+        "caption_2": {
+          "idx": 25,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 4.63,
+          "y": 4.58,
+          "w": 4.03,
+          "h": 2.17,
+          "placeholder_name": "Text Placeholder 5",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 29,
+          "max_lines": 7,
+          "max_chars": 172
+        },
+        "picture_3": {
+          "idx": 22,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 8.85,
+          "y": 1.09,
+          "w": 4.02,
+          "h": 3.43,
+          "placeholder_name": "Picture Placeholder 6",
+          "aspect": 1.17
+        },
+        "caption_3": {
+          "idx": 26,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 8.85,
+          "y": 4.58,
+          "w": 4.03,
+          "h": 2.17,
+          "placeholder_name": "Text Placeholder 7",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 29,
+          "max_lines": 7,
+          "max_chars": 172
+        }
+      }
+    },
+    {
+      "index": 39,
+      "name": "Edge-To-Edge Picture",
+      "role": "imagen",
+      "when_to_use": "Una sola imagen a pantalla completa, sin texto ni título. Para dar impacto visual.",
+      "slots": {
+        "picture": {
+          "idx": 18,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 0.0,
+          "y": 0.0,
+          "w": 13.33,
+          "h": 7.5,
+          "placeholder_name": "Picture Placeholder 1",
+          "aspect": 1.78
+        }
+      }
+    },
+    {
+      "index": 36,
+      "name": "Title, Content, Picture and Data",
+      "role": "cifras",
+      "when_to_use": "Resaltar una cifra clave junto a una imagen y un texto de apoyo.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 0.43,
+          "w": 3.79,
+          "h": 0.92,
+          "placeholder_name": "Title 1",
+          "font_pt": 30.0,
+          "approx_chars_per_line": 16,
+          "max_lines": 2,
+          "max_chars": 27
+        },
+        "content": {
+          "idx": 16,
+          "type": "BODY",
+          "kind": "bullets",
+          "required": true,
+          "x": 0.41,
+          "y": 1.69,
+          "w": 3.79,
+          "h": 5.17,
+          "placeholder_name": "Text Placeholder 2",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 25,
+          "max_lines": 15,
+          "max_chars": 318
+        },
+        "picture": {
+          "idx": 12,
+          "type": "PICTURE",
+          "kind": "picture",
+          "required": true,
+          "x": 4.6,
+          "y": 0.0,
+          "w": 8.73,
+          "h": 7.5,
+          "placeholder_name": "Picture Placeholder 3",
+          "aspect": 1.16
+        },
+        "big_number": {
+          "idx": 13,
+          "type": "BODY",
+          "kind": "number",
+          "required": true,
+          "x": 9.07,
+          "y": 4.45,
+          "w": 4.26,
+          "h": 3.05,
+          "placeholder_name": "Number Text Placeholder 4",
+          "hint": "la cifra con su unidad, por ejemplo 45% o 3.2x",
+          "font_pt": 60.0,
+          "approx_chars_per_line": 9,
+          "max_lines": 1,
+          "max_chars": 9
+        },
+        "number_label": {
+          "idx": 17,
+          "type": "BODY",
+          "kind": "text",
+          "required": true,
+          "x": 9.39,
+          "y": 5.74,
+          "w": 3.53,
+          "h": 0.97,
+          "placeholder_name": "Text Placeholder 5",
+          "hint": "qué significa la cifra",
+          "font_pt": 18.0,
+          "approx_chars_per_line": 25,
+          "max_lines": 3,
+          "max_chars": 63
+        }
+      }
+    },
+    {
+      "index": 40,
+      "name": "Text, Quote or Statement 1",
+      "role": "mensaje",
+      "when_to_use": "Una sola frase o mensaje fuerte que se quiere remarcar.",
+      "slots": {
+        "statement": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 2.52,
+          "w": 11.04,
+          "h": 0.93,
+          "placeholder_name": "Title 1",
+          "font_pt": 55.0,
+          "approx_chars_per_line": 27,
+          "max_lines": 2,
+          "max_chars": 45
+        }
+      }
+    },
+    {
+      "index": 53,
+      "name": "Quote",
+      "role": "mensaje",
+      "when_to_use": "Una cita textual de una persona o documento, con su autor.",
+      "slots": {
+        "quote": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.31,
+          "y": 1.52,
+          "w": 8.22,
+          "h": 4.47,
+          "placeholder_name": "Title 1",
+          "font_pt": 40.0,
+          "approx_chars_per_line": 27,
+          "max_lines": 6,
+          "max_chars": 137
+        },
+        "author": {
+          "idx": 14,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.6,
+          "y": 5.98,
+          "w": 9.0,
+          "h": 0.58,
+          "placeholder_name": "Text Placeholder 2",
+          "font_pt": 20.0,
+          "approx_chars_per_line": 60,
+          "max_lines": 1,
+          "max_chars": 51
+        }
+      }
+    },
+    {
+      "index": 46,
+      "name": "Thank You",
+      "role": "cierre",
+      "when_to_use": "Última slide: agradecimiento y datos de contacto.",
+      "slots": {
+        "title": {
+          "idx": 0,
+          "type": "TITLE",
+          "kind": "text",
+          "required": true,
+          "x": 0.41,
+          "y": 2.68,
+          "w": 8.96,
+          "h": 0.96,
+          "placeholder_name": "Title 1",
+          "font_pt": 56.0,
+          "approx_chars_per_line": 21,
+          "max_lines": 1,
+          "max_chars": 17
+        },
+        "contact": {
+          "idx": 13,
+          "type": "BODY",
+          "kind": "text",
+          "required": false,
+          "x": 0.42,
+          "y": 3.71,
+          "w": 8.96,
+          "h": 0.96,
+          "placeholder_name": "Speaker Information 2",
+          "hint": "nombre y contacto del presentador",
+          "font_pt": 15.0,
+          "approx_chars_per_line": 80,
+          "max_lines": 3,
+          "max_chars": 204
+        }
+      }
+    }
+  ],
+  "disabled_layouts": [
+    {
+      "index": 1,
+      "name": "Cover 2"
+    },
+    {
+      "index": 2,
+      "name": "Cover 3"
+    },
+    {
+      "index": 3,
+      "name": "Cover 4 with Light Picture"
+    },
+    {
+      "index": 4,
+      "name": "Cover 4 with Dark Picture"
+    },
+    {
+      "index": 5,
+      "name": "Cover 5 with Picture"
+    },
+    {
+      "index": 6,
+      "name": "Cover 6 with Picture"
+    },
+    {
+      "index": 9,
+      "name": "Divider 3"
+    },
+    {
+      "index": 10,
+      "name": "Divider 4 with Picture"
+    },
+    {
+      "index": 12,
+      "name": "Title (2) and Content"
+    },
+    {
+      "index": 14,
+      "name": "Title (2), Subtitle and Content"
+    },
+    {
+      "index": 15,
+      "name": "Title, Subtitle, Heading and Content"
+    },
+    {
+      "index": 17,
+      "name": "Title (2) and Two Content"
+    },
+    {
+      "index": 18,
+      "name": "Two Content, Subtitle"
+    },
+    {
+      "index": 19,
+      "name": "Title (2), Subtitle and Two Content"
+    },
+    {
+      "index": 21,
+      "name": "Two Content, Subtitle and Headings"
+    },
+    {
+      "index": 23,
+      "name": "Title (2) and Three Content"
+    },
+    {
+      "index": 24,
+      "name": "Three Content, Subtitle"
+    },
+    {
+      "index": 25,
+      "name": "Title (2), Subtitle and Three Content"
+    },
+    {
+      "index": 27,
+      "name": "Three Content, Subtitle and Headings"
+    },
+    {
+      "index": 28,
+      "name": "Title Only"
+    },
+    {
+      "index": 29,
+      "name": "Title Only, 2 Line"
+    },
+    {
+      "index": 30,
+      "name": "Title and Subtitle"
+    },
+    {
+      "index": 31,
+      "name": "Title and Subtitle, 2 Line"
+    },
+    {
+      "index": 35,
+      "name": "Multipurpose"
+    },
+    {
+      "index": 37,
+      "name": "Blank"
+    },
+    {
+      "index": 38,
+      "name": "Empty"
+    },
+    {
+      "index": 41,
+      "name": "Text, Quote or Statement 2"
+    },
+    {
+      "index": 42,
+      "name": "Text, Quote or Statement 3"
+    },
+    {
+      "index": 43,
+      "name": "Text, Quote or Statement 4"
+    },
+    {
+      "index": 44,
+      "name": "Text, Quote or Statement 5"
+    },
+    {
+      "index": 45,
+      "name": "Text, Quote or Statement 6"
+    },
+    {
+      "index": 47,
+      "name": "Thank you with Light Picture"
+    },
+    {
+      "index": 48,
+      "name": "Thank you with Dark Picture"
+    },
+    {
+      "index": 50,
+      "name": "Title Slide with Dark Picture"
+    },
+    {
+      "index": 51,
+      "name": "Title Slide with Light Picture"
+    }
+  ]
+}

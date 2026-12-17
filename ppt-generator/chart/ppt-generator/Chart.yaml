@@ -1,0 +1,8 @@
+apiVersion: v2
+name: ppt-generator
+description: Generador de presentaciones PPTX on-prem para HPE Private Cloud AI (FastAPI + HTMX)
+type: application
+# version es la del chart: sube cada vez que cambies algo del chart (ChartMuseum no deja repetirla).
+version: 0.1.0
+# appVersion es la de la imagen que se despliega por defecto (ver image.tag en values.yaml).
+appVersion: "1.0.0"

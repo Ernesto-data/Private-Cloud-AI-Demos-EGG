@@ -1,0 +1,48 @@
+<section class="card" id="progreso"{% if polling %} hx-get="/esquema/{{ draft }}/progreso" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  <h2>Presentación</h2>
+  {% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+  {% if job %}
+    {% if job.status == "running" %}
+    <div class="prog">
+      <div><strong>Escribiendo las diapositivas: {{ done }} de {{ total }}</strong>
+        <span class="hint">Lleva {{ elapsed }} s. Puedes dejar la página abierta, se actualiza sola.</span></div>
+      <div class="bar"><i style="width:{{ pct }}%"></i></div>
+    </div>
+    {% elif job.status == "done" %}
+    <div class="msg ok">Presentación lista: {{ total }} diapositivas en {{ elapsed }} s{% if n_warn or n_bad %} ({{ n_ok }} sin observaciones, {{ n_warn }} con avisos, {{ n_bad }} con problemas){% endif %}.</div>
+    <a class="btn" href="/descargar/{{ draft }}">Descargar PPTX</a>
+    <p class="hint">{{ job.filename }}. Si en PowerPoint no ves la tipografía de HPE, instala HPE Graphik en tu equipo.</p>
+    {% if job.record == "pending" %}<p class="hint">Escribiendo el resumen para el historial...</p>
+    {% elif job.record == "saved" %}<p class="hint">Resumen guardado en el <a class="back" href="/historial">historial</a>.</p>
+    {% elif job.record == "error" %}<div class="msg warn">No pude guardar la ficha en el historial ({{ job.record_error }}). La presentación sí está lista. Revisa que la carpeta de datos tenga permisos de escritura.</div>{% endif %}
+    {% else %}
+    <div class="msg err">{{ job.error }}</div>
+    {% endif %}
+
+    <ul class="rows">
+      {% for r in job.rows %}
+      <li><i class="st {{ r.state }}"></i><span class="rn">{{ r.index }}</span><span>{{ r.purpose or r.layout }}</span><span class="lay">{{ r.layout }}</span></li>
+      {% endfor %}
+    </ul>
+
+    {% if bad %}
+    <div class="msg err" style="margin-top:14px"><strong>Estas diapositivas quedaron incompletas, revísalas en PowerPoint:</strong>
+      {% for who, t in bad %}<div>{{ who }}: {{ t }}</div>{% endfor %}</div>
+    {% endif %}
+    {% if notes or build_warnings %}
+    <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Avisos ({{ notes | length + build_warnings | length }}): cifras o términos que no aparecen en la fuente, o texto que se ajustó</summary>
+      <ul class="notes">
+        {% for who, t in notes %}<li><b>{{ who }}</b>: {{ t }}</li>{% endfor %}
+        {% for t in build_warnings %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+
+    {% if job.status != "running" %}
+    <form hx-post="/esquema/{{ draft }}/construir" hx-target="#deck" hx-swap="innerHTML" hx-disabled-elt="find button"
+          hx-confirm="Se vuelve a escribir todo el contenido y se reemplaza el archivo anterior. ¿Seguimos?">
+      <button class="btn ghost small" type="submit">Volver a generar</button>
+    </form>
+    {% endif %}
+  {% endif %}
+</section>

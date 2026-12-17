@@ -1,0 +1,27 @@
+{% if error %}
+<div class="box bad">
+  {{ error }}
+  {% if hint %}<div class="hint">{{ hint }}</div>{% endif %}
+</div>
+{% elif hits %}
+<p class="hint">Pregunta: <strong>{{ question }}</strong> ({{ "%.2f"|format(seconds) }} s)</p>
+{% if no_match %}
+<div class="box warn">
+  El mejor puntaje es {{ "%.3f"|format(best) }}, debajo de {{ "%.2f"|format(floor) }}.
+  Lo más probable es que estos documentos no hablen de esto. Abajo se ven los chunks más cercanos de todos modos.
+</div>
+{% endif %}
+{% for h in hits %}
+<div class="hit">
+  <div class="meta">
+    <span class="score">{{ "%.3f"|format(h.score) }}</span>
+    <span class="bar"><span style="width: {{ h.pct }}%"></span></span>
+    <span>{{ h.where }} &middot; {{ h.source }} &middot; chunk {{ h.id }}</span>
+  </div>
+  <div class="snippet">{{ h.text[:260] }}{% if h.text|length > 260 %}...{% endif %}</div>
+  {% if h.text|length > 260 %}
+  <details><summary>Ver el chunk completo</summary><pre>{{ h.text }}</pre></details>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}

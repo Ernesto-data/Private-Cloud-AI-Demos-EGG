@@ -1,0 +1,76 @@
+{% if note %}<div class="msg {{ 'ok' if out.ok else 'warn' }}">{{ note }}</div>{% endif %}
+
+{% if out.ok %}
+<div class="msg ok">Esquema válido: {{ rows | length }} diapositivas{% if puntos %}, todos los puntos fijos cubiertos{% endif %}.</div>
+{% else %}
+<div class="msg err"><strong>Hay cosas por corregir antes de seguir.</strong>
+  {% for p in general %}<div>{{ p }}</div>{% endfor %}
+  {% if not general %}<div>Revisa las diapositivas marcadas.</div>{% endif %}
+</div>
+{% endif %}
+{% for w in out.warnings %}<div class="msg warn">{{ w }}</div>{% endfor %}
+{% if out.attempts and not note %}
+<p class="hint">Listo en {{ out.attempts }} {{ "intento" if out.attempts == 1 else "intentos" }}, {{ "%.0f"|format(total_seconds) }} s{% if out.schema_mode != "json_schema" %}, sin esquema estricto (JSON libre){% endif %}.</p>
+{% endif %}
+
+{% if puntos %}
+<details class="fijos"><summary>Puntos fijos de tu presentación ({{ puntos | length }})</summary>
+  <ol>{% for p in puntos %}<li>{{ p }}</li>{% endfor %}</ol>
+</details>
+{% endif %}
+
+<form id="editor" hx-post="/esquema/{{ draft }}/guardar" hx-target="#esquema" hx-swap="innerHTML" hx-indicator="#guardando">
+  <label class="f"><b>Título de la presentación</b>
+    <input type="text" name="deck_title" value="{{ out.deck_title }}" maxlength="160"></label>
+
+  {% for r in rows %}
+  <article class="slide{% if r.problems %} bad{% endif %}">
+    <div class="srow">
+      <span class="num">{{ r.index }}</span>
+      <select name="layout" aria-label="Layout de la diapositiva {{ r.index }}">
+        {% if not r.known %}<option value="{{ r.layout }}" selected>{{ r.layout }} (no existe en esta plantilla)</option>{% endif %}
+        {% for o in options %}<option value="{{ o.name }}" title="{{ o.when }}"{% if o.name == r.layout %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
+      </select>
+      <button class="btn ghost small danger" type="submit" name="delete" value="{{ r.index }}"
+              onclick="return confirm('¿Quitar la diapositiva {{ r.index }}?')">Quitar</button>
+    </div>
+    {% if r.need %}<div class="need">Este layout pide: {{ r.need }}.</div>{% endif %}
+    <label class="f"><b>Propósito</b>
+      <input type="text" name="purpose" value="{{ r.purpose }}" maxlength="300"></label>
+    <label class="f"><b>Ideas clave <span class="hint">(una por línea)</span></b>
+      <textarea name="points" rows="{{ r.nrows }}">{{ r.points }}</textarea></label>
+    <div class="foot">
+      {% if puntos %}
+      <div class="cov"><span>Cubre punto fijo:</span>
+        {% for p in puntos %}<label title="{{ p }}"><input type="checkbox" name="covered" value="{{ r.index }}:{{ loop.index }}"{% if loop.index in r.covered %} checked{% endif %}>{{ loop.index }}</label>{% endfor %}
+      </div>
+      {% endif %}
+      {% if has_sources %}
+      <label class="src"><span>Fuentes (ids de pasajes)</span>
+        <input type="text" name="sources" value="{{ r.sources }}" placeholder="S3, S7"></label>
+      {% else %}<input type="hidden" name="sources" value="">{% endif %}
+    </div>
+    {% if r.src_help %}<div class="srchelp">{% for h in r.src_help %}<span>{{ h }}</span>{% endfor %}</div>{% endif %}
+    {% for p in r.problems %}<div class="rowerr">{{ p }}</div>{% endfor %}
+  </article>
+  {% endfor %}
+
+  <div class="actions">
+    <button class="btn" type="submit">Revisar y guardar cambios</button>
+    <span id="guardando" class="wait htmx-indicator">Revisando...</span>
+  </div>
+</form>
+
+<div class="bottom">
+  <form class="regen" hx-post="/esquema/{{ draft }}/generar" hx-target="#esquema" hx-swap="innerHTML" hx-indicator="#generando"
+        hx-disabled-elt="find button" hx-confirm="Se reemplaza el esquema actual, con tus cambios. ¿Regenerar?">
+    <label>Diapositivas <input type="number" name="n_slides" value="{{ brief.n_slides }}" min="{{ min_slides }}" max="{{ max_slides }}"></label>
+    <button class="btn ghost" type="submit">Regenerar esquema</button>
+  </form>
+  <div class="next">
+    <button class="btn go" type="button"{% if not out.ok %} disabled{% endif %}
+            hx-post="/esquema/{{ draft }}/construir" hx-target="#deck" hx-swap="innerHTML" hx-disabled-elt="this">Generar presentación</button>
+    <span class="hint">{% if out.ok %}El modelo escribe cada diapositiva ({{ rows | length }} llamadas) y arma el PPTX.{% else %}Primero corrige los pendientes.{% endif %}</span>
+  </div>
+</div>
+{% if clear_deck %}<div id="deck" hx-swap-oob="true"></div>{% endif %}
